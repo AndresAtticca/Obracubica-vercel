@@ -1,0 +1,54 @@
+<aside class="sidebar-right">
+    @if (model?.picture?.absolutePath) {
+        <div class="model-image-container">
+            <img
+                    [src]="model?.picture?.absolutePath"
+                    alt="Imagen del modelo"
+                    class="model-image">
+        </div>
+    }
+    <div class="sidebar-right-section">
+        <app-loading [isLoading]="isLoading" message="Cargando configuraciones..."></app-loading>
+        @if (!isLoading) {
+            <p-card styleClass="card-custom config-card">
+                <div class="config-header">
+                    <h3 class="text-subtitle">Configuraciones Guardadas</h3>
+                    <p-dropdown
+                            [options]="savedConfigs"
+                            [(ngModel)]="selectedConfig"
+                            optionLabel="name"
+                            optionValue="id"
+                            placeholder="Seleccionar configuración"
+                            styleClass="select-custom config-dropdown"
+                            (onChange)="onConfigChange()">
+                    </p-dropdown>
+                </div>
+                @if (model?.configId) {
+                    <p-divider></p-divider>
+                    <p-button
+                            (click)="createNewConfig()"
+                            [label]="'Iniciar'"
+                            styleClass="btn-primary btn-medium action-button"
+                            [icon]="'pi pi-refresh'"
+                            [text]="false"
+                            [rounded]="false">
+                    </p-button>
+                }
+            </p-card>
+
+        }
+    </div>
+
+    <app-model-price-summary [model]="model"></app-model-price-summary>
+
+    <div class="sidebar-right-action">
+        <p-button
+                (click)="navigateToReport()"
+                [label]="'GUARDAR / GENERAR INFORME'"
+                styleClass="btn-primary btn-medium btn-full-width action-button"
+                [icon]="'pi pi-save'"
+                [text]="false"
+                [rounded]="false">
+        </p-button>
+    </div>
+</aside>

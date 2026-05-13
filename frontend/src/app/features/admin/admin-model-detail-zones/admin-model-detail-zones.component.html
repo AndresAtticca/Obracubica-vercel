@@ -1,0 +1,65 @@
+@if (zones) {
+    <div class="card zones-section">
+        <div class="section-header">
+            <h3>Zonas del Modelo</h3>
+        </div>
+
+        <p-accordion value="0" [multiple]="true">
+            @for (zone of zones; track zone.id; let zoneIndex = $index) {
+                <p-accordion-panel [value]="zoneIndex">
+                    <p-accordion-header [className]="'accordion-header'">
+                        <span class="zone-name">{{ zone.name }}</span>
+                    </p-accordion-header>
+
+                    <p-accordion-content>
+                        <div class="zone-content">
+
+
+                            <div class="variables-section">
+                                <h4>Variables</h4>
+
+                                @for (variable of zone.variables; track variable.id; let varIndex = $index) {
+                                    <div class="variable-card">
+                                        <div class="variable-header">
+                                            <span class="variable-name">{{ variable.name }}</span>
+                                        </div>
+
+                                        <div class="options-table">
+                                            <p-table [value]="variable.options" styleClass="p-datatable-sm">
+                                                <ng-template pTemplate="header">
+                                                    <tr>
+                                                        <th>Nombre de la Opción</th>
+                                                        <th>Precio</th>
+                                                    </tr>
+                                                </ng-template>
+
+                                                <ng-template pTemplate="body" let-option>
+                                                    <tr>
+                                                        <td>
+                                                            <span>{{ option.name }}</span>
+                                                        </td>
+                                                        <td>
+                                                            <span>{{ option.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+                                                        </td>
+                                                    </tr>
+                                                </ng-template>
+
+                                                <ng-template pTemplate="emptymessage">
+                                                    <tr>
+                                                        <td colspan="2" class="text-center">No hay opciones para esta
+                                                            variable
+                                                        </td>
+                                                    </tr>
+                                                </ng-template>
+                                            </p-table>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            }
+        </p-accordion>
+    </div>
+}

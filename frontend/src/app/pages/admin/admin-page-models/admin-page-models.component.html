@@ -1,0 +1,90 @@
+<app-loading [isLoading]="isLoading" message="Cargando modelos..."></app-loading>
+
+@if (!isLoading) {
+    <div class="home-models-page-container">
+        <div class="page-header">
+            <h2>Gestión de Modelos</h2>
+        </div>
+        <div class="card home-model-table-container">
+            <p-table
+                    [value]="homeModels"
+                    [tableStyle]="{'min-width': '60rem'}"
+                    styleClass="p-datatable-striped">
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Tamaño</th>
+                        <th>Precio</th>
+                        <th class="text-center">Ficheros 3D</th>
+                        <th class="text-center">Ficheros VR</th>
+                        <th class="text-center">Activo</th>
+                        <th class="text-center">Detalle</th>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="body" let-model>
+                    <tr (click)="navigateToDetail(model.id)" class="body-row">
+                        <td>
+                            @if (model.picture) {
+                                <p-image
+                                        [src]="model.picture.absolutePath"
+                                        alt="Imagen del modelo"
+                                        width="150"
+                                        height="150"
+                                        [preview]="true"
+                                        imageClass="table-image">
+                                </p-image>
+                            }
+                        </td>
+                        <td>
+                            <span class="font-bold">{{ model.name }}</span>
+                        </td>
+                        <td>{{ model.description }}</td>
+                        <td>{{ model.size }} m²</td>
+                        <td>{{ model.price | currency:'EUR':'symbol':'1.0-0' }}</td>
+                        <td class="text-center">
+                            @if (model.model3DConfigFiles && model.model3DConfigFiles.length > 0) {
+                                <i class="pi pi-check status-icon status-check"></i>
+                            } @else {
+                                <i class="pi pi-times status-icon status-times"></i>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (model.model3DVRFiles && model.model3DVRFiles.length > 0) {
+                                <i class="pi pi-check status-icon status-check"></i>
+                            } @else {
+                                <i class="pi pi-times status-icon status-times"></i>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (model.isActive) {
+                                <i class="pi pi-check status-icon status-check"></i>
+                            } @else {
+                                <i class="pi pi-times status-icon status-times"></i>
+                            }
+                        </td>
+                        <td class="text-center">
+                            <p-button
+                                    icon="pi pi-eye"
+                                    styleClass="p-button-rounded p-button-text p-button-info"
+                                    pTooltip="Ver detalle"
+                                    tooltipPosition="top"
+                                    (click)="navigateToDetail(model.id)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="9" class="text-center">No se han encontrado modelos.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+}
+<p-toast></p-toast>

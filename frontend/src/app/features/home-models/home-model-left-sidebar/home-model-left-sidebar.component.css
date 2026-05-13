@@ -1,0 +1,63 @@
+.sidebar-left {
+    width: 320px;
+    flex-shrink: 0;
+    background-color: transparent;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.sidebar-left-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-left-zones {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.zone-buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (max-width: 1200px) {
+    .sidebar-left {
+        width: 280px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-left {
+        width: 100%;
+        height: auto;
+        flex-shrink: 1;
+    }
+}
+
+
+.sidebar-left-header {
+    padding: 20px 24px 20px 0; /* Sin padding izquierdo */
+    background-color: var(--primary-light);
+    border-radius: 0 12px 12px 0; /* Solo bordes derechos redondeados */
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 24px;
+}
+
+
+.model-name h2 {
+    margin-left: 24px; /* Añadir el padding manualmente al texto */
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+:host ::ng-deep .models-button {
+    margin-bottom: 8px;
+}

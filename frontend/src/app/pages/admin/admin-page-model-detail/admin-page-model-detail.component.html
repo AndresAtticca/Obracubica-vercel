@@ -1,0 +1,26 @@
+<!-- page-model-detail.component.html -->
+@if (model) {
+    <div class="model-detail-container">
+
+        <app-admin-model-detail-info
+                [model]="model"
+                (modelChange)="onModelChange($event)">
+        </app-admin-model-detail-info>
+
+        <app-admin-model-detail-zones
+                [zones]="model.zones"
+                (zonesChange)="onZonesChange($event)">
+        </app-admin-model-detail-zones>
+
+        <div class="card action-buttons">
+            <p-button
+                    icon="pi pi-arrow-left"
+                    label="Volver"
+                    styleClass="p-button-secondary"
+                    (click)="goBack()">
+            </p-button>
+        </div>
+    </div>
+}
+
+<p-toast />

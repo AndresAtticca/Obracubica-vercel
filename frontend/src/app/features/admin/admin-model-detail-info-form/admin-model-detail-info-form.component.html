@@ -1,0 +1,236 @@
+@if (model) {
+    <p-tabs value="0">
+        <p-tablist>
+            <p-tab value="0">General</p-tab>
+            <p-tab value="1">Archivos 3D</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+            <p-tabpanel value="0">
+                <form [formGroup]="editForm" (ngSubmit)="saveChanges()">
+                    <!-- Nueva sección de imagen -->
+                    <div class="edit-field image-section">
+                        <label>Imagen del Modelo</label>
+                        <div class="image-upload-container">
+                            @if (model?.picture) {
+                                <div class="current-image">
+                                    <img [src]="model.picture?.absolutePath" [alt]="model.name"
+                                         class="current-image-preview">
+                                    <div class="image-buttons">
+                                        <p-fileUpload
+                                                mode="basic"
+                                                [disabled]="isUploadingImage"
+                                                chooseLabel="{{isUploadingImage ? 'Subiendo...' : 'Cambiar'}}"
+                                                chooseIcon="pi pi-camera"
+                                                accept="image/*"
+                                                [auto]="false"
+                                                styleClass="p-button-sm p-button-secondary"
+                                                (onSelect)="onImageSelected($event)">
+                                        </p-fileUpload>
+                                        <p-button
+                                                icon="pi pi-trash"
+                                                styleClass="p-button-rounded p-button-sm p-button-danger"
+                                                (click)="removeImage()">
+                                        </p-button>
+                                    </div>
+                                </div>
+                            } @else {
+                                <div class="no-image">
+                                    <i class="pi pi-image" style="font-size: 3rem; color: #ccc;"></i>
+                                    <p>No hay imagen</p>
+                                    <p-fileUpload
+                                            mode="basic"
+                                            chooseLabel="Subir Imagen"
+                                            chooseIcon="pi pi-upload"
+                                            accept="image/*"
+                                            [auto]="false"
+                                            styleClass="p-button-outlined"
+                                            (onSelect)="onImageSelected($event)">
+                                    </p-fileUpload>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="editName">Nombre del Modelo</label>
+                        <input
+                                id="editName"
+                                type="text"
+                                pInputText
+                                formControlName="name"
+                                class="w-full"
+                                placeholder="Introduce el nombre del modelo">
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="editDescription">Descripción</label>
+                        <textarea
+                                id="editDescription"
+                                pInputTextarea
+                                formControlName="description"
+                                class="w-full"
+                                rows="4"
+                                placeholder="Introduce la descripción del modelo">
+                        </textarea>
+                    </div>
+
+                    <div class="edit-fields-row">
+                        <div class="edit-field">
+                            <label for="editSize">Tamaño (m²)</label>
+                            <input
+                                    id="editSize"
+                                    type="number"
+                                    pInputText
+                                    formControlName="size"
+                                    step="0.01"
+                                    class="w-full"
+                                    placeholder="0.00">
+                        </div>
+
+                        <div class="edit-field">
+                            <label for="editPrice">Precio Base (€)</label>
+                            <input
+                                    id="editPrice"
+                                    type="number"
+                                    pInputText
+                                    formControlName="price"
+                                    step="100"
+                                    class="w-full"
+                                    placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="editActive">Estado</label>
+                        <div class="toggle-container">
+                            <p-toggleButton
+                                    formControlName="isActive"
+                                    onLabel="Activo"
+                                    offLabel="Inactivo"
+                                    onIcon="pi pi-check"
+                                    offIcon="pi pi-times">
+                            </p-toggleButton>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <p-button
+                                type="button"
+                                icon="pi pi-times"
+                                label="Cancelar"
+                                styleClass="p-button-text"
+                                (click)="cancelEdit()">
+                        </p-button>
+
+                        <p-button
+                                type="submit"
+                                icon="pi pi-check"
+                                label="Guardar"
+                                styleClass="p-button-success"
+                                [disabled]="!editForm.valid">
+                        </p-button>
+                    </div>
+                </form>
+            </p-tabpanel>
+            <p-tabpanel value="1">
+                <div class="files-section">
+                    <!-- Archivos de Configuración 3D -->
+                    <div class="file-group">
+                        <div class="file-group-header">
+                            <h4>Archivos de Configuración 3D</h4>
+                            <p-fileUpload
+                                    chooseLabel="Seleccionar Archivos 3D"
+                                    uploadLabel="Subir"
+                                    cancelLabel="Cancelar"
+                                    accept=".json,.gltf,.glb"
+                                    [auto]="false"
+                                    [multiple]="true"
+                                    [customUpload]="true"
+                                    (uploadHandler)="on3DConfigFileUpload($event)"
+                                    styleClass="p-button-success">
+                            </p-fileUpload>
+                        </div>
+
+                        @if (model.model3DConfigFiles && model.model3DConfigFiles.length > 0) {
+                            <div class="files-list">
+                                @for (file of model.model3DConfigFiles; track file.id) {
+                                    <div class="file-item">
+                                        <div class="file-info">
+                                            <i class="pi pi-file file-icon"></i>
+                                            <div class="file-details">
+                                                <span class="file-name">{{ file.name }}</span>
+                                                <span class="file-date">{{ file.lastUpdated | date:'short' }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="file-actions">
+                                            <p-button
+                                                    icon="pi pi-download"
+                                                    styleClass="p-button-text p-button-sm"
+                                                    (click)="downloadFile(file)"
+                                                    pTooltip="Descargar">
+                                            </p-button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        } @else {
+                            <div class="no-files">
+                                <i class="pi pi-folder-open" style="font-size: 2rem; color: #ccc;"></i>
+                                <p>No hay archivos de configuración 3D</p>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Archivos VR -->
+                    <div class="file-group">
+                        <div class="file-group-header">
+                            <h4>Archivos VR</h4>
+                            <p-fileUpload
+                                    chooseLabel="Seleccionar Archivos VR"
+                                    uploadLabel="Subir"
+                                    cancelLabel="Cancelar"
+                                    accept=".json,.vr,.vrm"
+                                    [auto]="false"
+                                    [multiple]="true"
+                                    [customUpload]="true"
+                                    (uploadHandler)="onVRFileUpload($event)"
+                                    styleClass="p-button-info">
+                            </p-fileUpload>
+                        </div>
+
+                        @if (model.model3DVRFiles && model.model3DVRFiles.length > 0) {
+                            <div class="files-list">
+                                @for (file of model.model3DVRFiles; track file.id) {
+                                    <div class="file-item">
+                                        <div class="file-info">
+                                            <i class="pi pi-eye file-icon"></i>
+                                            <div class="file-details">
+                                                <span class="file-name">{{ file.name }}</span>
+                                                <span class="file-date">{{ file.lastUpdated | date:'short' }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="file-actions">
+                                            <p-button
+                                                    icon="pi pi-download"
+                                                    styleClass="p-button-text p-button-sm"
+                                                    (click)="downloadFile(file)"
+                                                    pTooltip="Descargar">
+                                            </p-button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        } @else {
+                            <div class="no-files">
+                                <i class="pi pi-eye-slash" style="font-size: 2rem; color: #ccc;"></i>
+                                <p>No hay archivos VR</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </p-tabpanel>
+        </p-tabpanels>
+    </p-tabs>
+}
+
+<p-toast />

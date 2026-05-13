@@ -1,0 +1,21 @@
+<!-- page-model-detail.component.html -->
+<div class="model-detail-container">
+    <app-home-model-left-sidebar></app-home-model-left-sidebar>
+    <app-home-model-main></app-home-model-main>
+    <app-home-model-right-sidebar></app-home-model-right-sidebar>
+</div>
+
+@if (loading) {
+    <div class="loading-message">Cargando modelo...</div>
+}
+
+@if (error) {
+    <div class="error-message">{{ error }}</div>
+}
+
+<!--@if (model) {
+    <div class="debug-json">
+        <h3>Datos del modelo (DEBUG):</h3>
+        <pre>{{ model | json }}</pre>
+    </div>
+}-->

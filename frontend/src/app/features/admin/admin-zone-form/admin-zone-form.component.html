@@ -1,0 +1,43 @@
+
+<form [formGroup]="zoneForm" (ngSubmit)="saveZone()">
+    <div class="form-field">
+        <label for="zoneName">Nombre de la Zona</label>
+        <input
+                id="zoneName"
+                type="text"
+                pInputText
+                formControlName="name"
+                class="w-full"
+                placeholder="Introduce el nombre de la zona"
+                [class.ng-invalid]="zoneForm.get('name')?.invalid && zoneForm.get('name')?.touched">
+
+        @if (zoneForm.get('name')?.invalid && zoneForm.get('name')?.touched) {
+            <small class="error-message">
+                @if (zoneForm.get('name')?.errors?.['required']) {
+                    El nombre de la zona es obligatorio
+                }
+                @if (zoneForm.get('name')?.errors?.['minlength']) {
+                    El nombre debe tener al menos 2 caracteres
+                }
+            </small>
+        }
+    </div>
+
+    <div class="form-actions">
+        <p-button
+                type="button"
+                icon="pi pi-times"
+                label="Cancelar"
+                styleClass="p-button-text"
+                (click)="cancelForm()">
+        </p-button>
+
+        <p-button
+                type="submit"
+                icon="pi pi-check"
+                label="Actualizar"
+                styleClass="p-button-success"
+                [disabled]="!zoneForm.valid">
+        </p-button>
+    </div>
+</form>

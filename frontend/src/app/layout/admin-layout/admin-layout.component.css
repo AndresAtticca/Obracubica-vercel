@@ -1,0 +1,27 @@
+
+:host {
+    --sidebar-width: 240px;
+    overflow: scroll;
+}
+
+.main-layout {
+    display: flex;
+}
+
+.top-bar {
+    height: 64px;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.main-content {
+    padding: 1.5rem;
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+
+.content {
+    margin-left: var(--sidebar-width);
+}

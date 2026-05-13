@@ -1,0 +1,46 @@
+<div class="model-selection-page">
+    <div class="page-header">
+        <h1 class="text-title page-title">Selecciona tu modelo de vivienda</h1>
+        <p class="text-body page-subtitle">
+            Elige el diseño que mejor se adapte a tus necesidades y personalízalo a tu gusto
+        </p>
+    </div>
+
+    <div class="models-grid">
+        @for (model of models; track model.id) {
+            <div class="model-card-wrapper">
+                <p-card styleClass="model-card">
+                    <ng-template pTemplate="header">
+                        <div class="model-image-container"
+                             [style.background-image]="'url(' + model.picture?.absolutePath + ')'">
+                        </div>
+                    </ng-template>
+
+                    <div class="model-info">
+                        <h3 class="model-name">{{ model.name }}</h3>
+                        <div class="model-details">
+                            <span class="model-size">{{ model.sizeInM2  || 'Tamaño por definir' }}</span>
+                            <span class="model-price">Desde: {{ formatPrice(model.price) }}</span>
+                        </div>
+                        @if (model.description) {
+                            <p class="model-description">{{ model.description }}</p>
+                        }
+                    </div>
+
+                    <ng-template pTemplate="footer">
+                        <div class="model-actions">
+                            <p-button
+                                    label="Configurar"
+                                    styleClass="btn-primary btn-medium btn-full-width"
+                                    icon="pi pi-cog"
+                                    [text]="false"
+                                    [rounded]="false"
+                                    (click)="selectModel(model)">
+                            </p-button>
+                        </div>
+                    </ng-template>
+                </p-card>
+            </div>
+        }
+    </div>
+</div>

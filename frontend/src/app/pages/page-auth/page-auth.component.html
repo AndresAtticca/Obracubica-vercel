@@ -1,0 +1,267 @@
+<div class="auth-page">
+    <div
+        class="auth-card"
+        [class.auth-card-register]="mode() === 'register'"
+        [class.auth-card-login]="mode() !== 'register'"
+    >
+        <div class="auth-media-panel">
+            <img
+                class="auth-media-image"
+                src="assets/images/login_register_image.jpg"
+                alt="Modern home exterior"
+            />
+        </div>
+
+        <div class="auth-form-panel">
+            <div class="auth-top-indicator" aria-hidden="true"></div>
+
+            <h1 class="auth-title">
+                {{
+                    mode() === 'register'
+                        ? 'Register'
+                        : mode() === 'reset'
+                          ? 'Reset your password'
+                          : 'The easiest way to shape your new home'
+                }}
+            </h1>
+
+            <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+                <ng-container *ngIf="mode() === 'register'; else resetOrLoginFormFields">
+                    <p class="auth-required-note"><span class="required">*</span> Required fields</p>
+
+                    <div class="auth-field-group">
+                        <label class="auth-label" for="registerEmail">Email <span class="required">*</span></label>
+                        <input
+                            id="registerEmail"
+                            type="email"
+                            pInputText
+                            formControlName="email"
+                            class="auth-input"
+                            placeholder="Email"
+                        />
+                    </div>
+
+                    <div class="auth-field-group password-input-wrapper">
+                        <label class="auth-label" for="registerPassword">Password <span class="required">*</span></label>
+                        <div class="auth-input-with-eye">
+                            <input
+                                id="registerPassword"
+                                [type]="registerPasswordVisible() ? 'text' : 'password'"
+                                pInputText
+                                formControlName="password"
+                                class="auth-input auth-input-password"
+                                placeholder="Password"
+                            />
+                            <button
+                                type="button"
+                                class="password-eye-button"
+                                (click)="toggleRegisterPasswordVisibility()"
+                                aria-label="Toggle password visibility"
+                            >
+                                <i class="pi" [ngClass]="registerPasswordVisible() ? 'pi-eye-slash' : 'pi-eye'"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-field-group password-input-wrapper">
+                        <label class="auth-label" for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                        <div class="auth-input-with-eye">
+                            <input
+                                id="confirmPassword"
+                                [type]="confirmPasswordVisible() ? 'text' : 'password'"
+                                pInputText
+                                formControlName="confirmPassword"
+                                class="auth-input auth-input-password"
+                                placeholder="Confirm Password"
+                            />
+                            <button
+                                type="button"
+                                class="password-eye-button"
+                                (click)="toggleConfirmPasswordVisibility()"
+                                aria-label="Toggle confirm password visibility"
+                            >
+                                <i class="pi" [ngClass]="confirmPasswordVisible() ? 'pi-eye-slash' : 'pi-eye'"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-field-group">
+                        <label class="auth-label" for="username">Username <span class="required">*</span></label>
+                        <input
+                            id="username"
+                            type="text"
+                            pInputText
+                            formControlName="username"
+                            class="auth-input"
+                            placeholder="Username"
+                        />
+                    </div>
+
+                    <div class="auth-field-group">
+                        <label class="auth-label" for="firstName">First Name <span class="required">*</span></label>
+                        <input
+                            id="firstName"
+                            type="text"
+                            pInputText
+                            formControlName="firstName"
+                            class="auth-input"
+                            placeholder="First Name"
+                        />
+                    </div>
+
+                    <div class="auth-field-group">
+                        <label class="auth-label" for="lastName">Last Name <span class="required">*</span></label>
+                        <input
+                            id="lastName"
+                            type="text"
+                            pInputText
+                            formControlName="lastName"
+                            class="auth-input"
+                            placeholder="Last Name"
+                        />
+                    </div>
+
+                    <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+                        Please enter a valid email.
+                    </small>
+                    <small class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+                        Password must have at least 6 characters.
+                    </small>
+                    <small class="error" *ngIf="form.controls.confirmPassword.touched && !form.controls.confirmPassword.value">
+                        Confirm password is required.
+                    </small>
+                    <small
+                        class="error"
+                        *ngIf="form.controls.confirmPassword.touched && form.controls.password.value !== form.controls.confirmPassword.value"
+                    >
+                        Password and confirm password must match.
+                    </small>
+                    <small class="error" *ngIf="form.controls.username.touched && !form.controls.username.value?.trim()">
+                        Username is required.
+                    </small>
+                    <small class="error" *ngIf="form.controls.username.touched && form.controls.username.errors?.['minlength']">
+                        Username must be at least 3 characters.
+                    </small>
+                    <small class="error" *ngIf="form.controls.username.touched && form.controls.username.errors?.['maxlength']">
+                        Username cannot exceed 40 characters.
+                    </small>
+                    <small class="error" *ngIf="form.controls.firstName.touched && !form.controls.firstName.value?.trim()">
+                        First name is required.
+                    </small>
+                    <small class="error" *ngIf="form.controls.lastName.touched && !form.controls.lastName.value?.trim()">
+                        Last name is required.
+                    </small>
+                    <label class="remember-me">
+                        <input type="checkbox" formControlName="marketingOptIn" />
+                        <span>Receive product updates and marketing emails</span>
+                    </label>
+                    <label class="remember-me">
+                        <input type="checkbox" formControlName="termsAccepted" />
+                        <span>I accept the terms and conditions <span class="required">*</span></span>
+                    </label>
+                    <small class="error" *ngIf="form.controls.termsAccepted.touched && !form.controls.termsAccepted.value">
+                        You must accept the terms to continue.
+                    </small>
+                    <small class="error" *ngIf="errorMessage()">{{ errorMessage() }}</small>
+
+                    <a class="auth-back-link" routerLink="/auth/login">&laquo; Back to Login</a>
+
+                    <button class="auth-submit-button auth-submit-button-signup" type="submit" [disabled]="loading()">
+                        {{ loading() ? 'PROCESSING...' : 'SIGN UP' }}
+                    </button>
+                </ng-container>
+
+                <ng-template #resetOrLoginFormFields>
+                    <ng-container *ngIf="mode() === 'reset'; else loginFormFields">
+                        <div class="auth-field-group">
+                            <label class="auth-label" for="resetEmail">Email <span class="required">*</span></label>
+                            <input
+                                id="resetEmail"
+                                type="email"
+                                pInputText
+                                formControlName="email"
+                                class="auth-input"
+                                placeholder="you@email.com"
+                            />
+                        </div>
+
+                        <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+                            Please enter a valid email.
+                        </small>
+                        <small class="error" *ngIf="errorMessage()">{{ errorMessage() }}</small>
+
+                        <a class="auth-back-link" routerLink="/auth/login">&laquo; Back to Login</a>
+
+                        <button class="auth-submit-button auth-submit-button-signup" type="submit" [disabled]="loading()">
+                            {{ loading() ? 'PROCESSING...' : 'SEND RESET EMAIL' }}
+                        </button>
+                    </ng-container>
+
+                    <ng-template #loginFormFields>
+                        <div class="auth-field-group">
+                            <label class="auth-label" for="email">Email <span class="required">*</span></label>
+                            <input
+                                id="email"
+                                type="email"
+                                pInputText
+                                formControlName="email"
+                                class="auth-input"
+                                placeholder="you@email.com"
+                            />
+                        </div>
+
+                        <div class="auth-field-group password-input-wrapper login-password-wrapper">
+                            <label class="auth-label" for="password">Password <span class="required">*</span></label>
+                            <div class="auth-input-with-eye">
+                                <input
+                                    id="password"
+                                    [type]="passwordVisible() ? 'text' : 'password'"
+                                    pInputText
+                                    formControlName="password"
+                                    class="auth-input auth-input-password login-password-input"
+                                    placeholder="password"
+                                />
+                                <button
+                                    type="button"
+                                    class="password-eye-button"
+                                    (click)="togglePasswordVisibility()"
+                                    aria-label="Toggle password visibility"
+                                >
+                                    <i class="pi" [ngClass]="passwordVisible() ? 'pi-eye-slash' : 'pi-eye'"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+                            Please enter a valid email.
+                        </small>
+                        <small class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+                            Password must have at least 6 characters.
+                        </small>
+                        <small class="error" *ngIf="errorMessage()">{{ errorMessage() }}</small>
+
+                        <label class="remember-me">
+                            <input type="checkbox" [checked]="rememberMe()" (change)="rememberMe.set(!rememberMe())" />
+                            <span>Remember me</span>
+                        </label>
+
+                        <button class="auth-submit-button auth-submit-button-signup" type="submit" [disabled]="loading()">
+                            {{ loading() ? 'PROCESSING...' : 'SIGN IN' }}
+                        </button>
+                    </ng-template>
+                </ng-template>
+            </form>
+
+            <div class="auth-footer" *ngIf="mode() === 'login'">
+                <p>
+                    Never received or forgot your password?
+                    <a routerLink="/auth/reset-password">Reset Password</a>
+                </p>
+                <p>
+                    New user?
+                    <a routerLink="/auth/register">Sign Up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

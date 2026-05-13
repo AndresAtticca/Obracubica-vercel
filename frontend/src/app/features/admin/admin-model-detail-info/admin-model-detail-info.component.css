@@ -1,0 +1,141 @@
+.model-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.model-header .grid {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 2rem !important;
+}
+
+.model-header .col-12 {
+    flex: none !important;
+}
+
+.model-header .md\:col-4 {
+    flex: 0 0 33.333% !important;
+    max-width: 400px !important;
+}
+
+.model-header .md\:col-8 {
+    flex: 1 !important;
+}
+
+.model-image-container {
+    padding-right: 2rem;
+}
+
+.model-detail-image {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    border-radius: 8px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.model-detail-image:hover {
+    transform: scale(1.02);
+}
+
+.model-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.field-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.field-value {
+    color: #1f2937;
+}
+
+.model-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.model-description {
+    font-size: 1rem;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.model-size {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937; /* Gris normal en lugar de púrpura */
+}
+
+.model-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937; /* Gris normal en lugar de verde */
+}
+
+.model-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #1f2937; /* Gris normal */
+}
+
+.model-status.active {
+    color: #059669;
+}
+
+.model-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.preview-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .model-header {
+        padding: 1.5rem;
+    }
+
+    .model-header .grid {
+        flex-direction: column !important;
+        gap: 2rem !important;
+    }
+
+    .model-header .md\:col-4,
+    .model-header .md\:col-8 {
+        flex: none !important;
+        max-width: none !important;
+    }
+
+    .model-image-container {
+        padding-right: 0;
+    }
+
+    .model-name {
+        font-size: 1.5rem;
+    }
+}

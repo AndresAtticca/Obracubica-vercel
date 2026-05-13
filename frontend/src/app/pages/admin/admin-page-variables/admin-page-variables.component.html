@@ -1,0 +1,101 @@
+<app-loading [isLoading]="isLoading" message="Cargando variables..."></app-loading>
+@if (!isLoading) {
+    <div class="variables-page-container">
+        <div class="card">
+            <div class="page-header">
+                <h2>Gestión de Variables</h2>
+            </div>
+
+            <div class="simulated-table-header">
+                <div class="header-col-name">Nombre</div>
+                <div class="header-col-actions" style="width: 100px;">Acciones</div>
+            </div>
+
+            <p-accordion [multiple]="true">
+                @for (variable of variables; track variable.id; let varIndex = $index) {
+                    <p-accordion-panel [value]="varIndex">
+                        <p-accordion-header>
+                            <div class="variable-header">
+                                <span class="variable-name">{{ variable.name }}</span>
+                                <div class="variable-actions">
+                                    <p-button
+                                            icon="pi pi-pencil"
+                                            styleClass="p-button-rounded p-button-text p-button-sm edit-button"
+                                            (click)="openEditModal(variable); $event.stopPropagation()"
+                                            pTooltip="Editar variable">
+                                    </p-button>
+                                </div>
+                            </div>
+                        </p-accordion-header>
+
+                        <p-accordion-content>
+                            <div class="options-content">
+                                <h4>Opciones de {{ variable.name }}</h4>
+
+                                @if (variable.options && variable.options.length > 0) {
+                                    <div class="options-list">
+                                        @for (option of variable.options; track option.id; let optIndex = $index) {
+                                            <div class="option-item">
+                                                <div class="option-display">
+                                                    <div class="option-info">
+                                                        <span class="option-name">{{ option.name }}</span>
+                                                        <span class="option-price">{{ option.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+                                                    </div>
+                                                    <p-button
+                                                            icon="pi pi-pencil"
+                                                            styleClass="p-button-rounded p-button-text p-button-sm"
+                                                            (click)="openOptionEditModal(option, varIndex, optIndex)"
+                                                            pTooltip="Editar opción">
+                                                    </p-button>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                } @else {
+                                    <div class="no-options">
+                                        <p>No hay opciones para esta variable</p>
+                                    </div>
+                                }
+                            </div>
+                        </p-accordion-content>
+                    </p-accordion-panel>
+                }
+            </p-accordion>
+        </div>
+
+        <!-- Modal de edición de variable -->
+        <p-dialog
+                header="Editar Variable"
+                [(visible)]="showEditModal"
+                [modal]="true"
+                [draggable]="false"
+                [resizable]="false"
+                styleClass="variable-edit-dialog"
+                [style]="{width: '500px'}">
+
+            <app-admin-variable-form
+                    [variable]="selectedVariable"
+                    (save)="onVariableSaved($event)"
+                    (cancel)="onModalClosed()">
+            </app-admin-variable-form>
+        </p-dialog>
+
+        <p-dialog
+                header="Editar Opción"
+                [(visible)]="showOptionEditModal"
+                [modal]="true"
+                [draggable]="false"
+                [resizable]="false"
+                styleClass="option-edit-dialog"
+                [style]="{width: '500px'}">
+
+            <app-admin-option-form
+                    [option]="selectedOption"
+                    (save)="onOptionSaved($event)"
+                    (cancel)="onOptionModalClosed()">
+            </app-admin-option-form>
+        </p-dialog>
+    </div>
+}
+
+<p-toast></p-toast>

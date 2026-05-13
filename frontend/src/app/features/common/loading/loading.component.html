@@ -1,0 +1,15 @@
+@if (showLoader) {
+    <div class="loading-overlay"
+         [style.background]="background"
+         [style.transition]="transition"
+         [class.inline-mode]="mode === 'inline'">
+        <div class="loading-content">
+            <p-progressSpinner
+                    styleClass="custom-spinner"
+                    strokeWidth="4"
+                    animationDuration=".5s">
+            </p-progressSpinner>
+            <span class="loading-message">{{ message }}</span>
+        </div>
+    </div>
+}

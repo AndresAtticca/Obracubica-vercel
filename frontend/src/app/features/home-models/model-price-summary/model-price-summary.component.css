@@ -1,0 +1,136 @@
+.price-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.price-zone {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-small);
+    overflow: hidden;
+}
+
+.price-zone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: var(--background-light);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.price-zone-header:hover {
+    background-color: var(--border-light);
+}
+
+.price-zone-header.expanded {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.zone-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zone-info i {
+    font-size: 12px;
+    transition: var(--transition-fast);
+}
+
+.zone-name {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.zone-price {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.price-zone-content {
+    padding: 0 12px 12px 12px;
+    background-color: var(--background-white);
+}
+
+.price-variable {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.price-variable:last-child {
+    border-bottom: none;
+}
+
+.variable-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1;
+}
+
+.variable-bullet {
+    font-size: 10px;
+    color: var(--primary-color);
+    margin-top: 2px;
+}
+
+.variable-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.variable-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.variable-option {
+    font-size: 11px;
+    color: var(--text-medium);
+}
+
+.variable-price {
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--primary-color);
+}
+
+.no-selections {
+    text-align: center;
+    font-style: italic;
+}
+
+.price-total {
+    padding: 12px 0;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-label {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.total-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.no-model {
+    text-align: center;
+    padding: 20px;
+}

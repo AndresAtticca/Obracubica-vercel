@@ -1,0 +1,47 @@
+<section class="content-center">
+    <div class="center-header">
+        <h2 class="text-title zone-title">{{ currentZoneTitle }}</h2>
+        <div class="zone-indicator">
+            <i class="pi pi-map-marker" style="color: var(--primary-color);"></i>
+            <span class="text-small text-muted">Zona activa</span>
+        </div>
+    </div>
+
+    <div class="center-viewer">
+        <div class="unity-container">
+
+            @if(isLoading){
+            <app-loading [isLoading]="isLoading"
+                         [background]="'linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(' + model?.picture?.absolutePath + ') center / cover no-repeat'"
+                         [transition]="'background 0.5s ease-in-out'"
+                         [mode]="'inline'" message="Cargando modelo..."></app-loading>
+            }
+                <app-unity-placeholder #unity
+                                       (onLoaded)="onUnityLoaded()"
+                                       class="unity-component">
+
+                </app-unity-placeholder>
+        </div>
+    </div>
+
+    <div class="center-options">
+        <div class="options-container">
+            @for (variable of variables; track variable.id) {
+                <div class="option-group" #group>
+                    <label class="text-subtitle option-label">{{ variable.name }}</label>
+                    <p-dropdown
+                            [options]="getVariableOptions(variable)"
+                            [ngModel]="getSelectedOptionId(variable)"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="Seleccionar opción"
+                            appendTo="body"
+                            [panelStyleClass]="'w-full'"
+                            styleClass="select-custom option-dropdown dropdown-up"
+                            (onChange)="onVariableChange(variable, $event.value)">
+                    </p-dropdown>
+                </div>
+            }
+        </div>
+    </div>
+</section>

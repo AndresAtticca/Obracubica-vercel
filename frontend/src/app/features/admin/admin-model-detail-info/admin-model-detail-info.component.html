@@ -1,0 +1,105 @@
+<!-- model-info.component.html -->
+@if (model) {
+    <div class="card model-header">
+        <div class="grid">
+            <div class="col-12 md:col-4">
+                <div class="model-image-container">
+                    @if (model?.picture) {
+                        <img
+                                [src]="model.picture?.absolutePath"
+                                [alt]="model.name"
+                                class="model-detail-image"
+                                (click)="showImagePreview = true">
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 md:col-8">
+                <div class="model-info">
+                    <div class="field">
+                        <label class="field-label">NOMBRE DEL MODELO</label>
+                        <div class="field-value">
+                            <span class="model-name">{{ model.name || 'Sin nombre' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label">DESCRIPCIÓN</label>
+                        <div class="field-value">
+                            <span class="model-description">{{ model.description || 'Sin descripción' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="col-6">
+                            <div class="field">
+                                <label class="field-label">TAMAÑO</label>
+                                <div class="field-value">
+                                    <span class="model-size">{{ model.size }} m²</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="field">
+                                <label class="field-label">PRECIO BASE</label>
+                                <div class="field-value">
+                                    <span class="model-price">{{ model.price | currency:'EUR':'symbol':'1.0-0' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label">ESTADO</label>
+                        <div class="field-value">
+                            <span class="model-status" [class.active]="model.isActive">
+                                <i class="pi" [class.pi-check]="model.isActive" [class.pi-times]="!model.isActive"></i>
+                                {{ model.isActive ? 'Activo' : 'Inactivo' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="model-actions">
+                        <p-button
+                                icon="pi pi-pencil"
+                                label="Editar Modelo"
+                                styleClass="p-button-outlined"
+                                (click)="openEditModal()">
+                        </p-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p-dialog
+            header="Editar Modelo"
+            [(visible)]="showEditModal"
+            [modal]="true"
+            [draggable]="false"
+            [resizable]="false"
+            styleClass="edit-model-dialog"
+            [style]="{width: '800px'}">
+        <app-admin-model-detail-info-form
+                [model]="model"
+                (cancelForm)="onModalClosed()"
+                (saveForm)="onSave($event)">
+        </app-admin-model-detail-info-form>
+    </p-dialog>
+
+    <p-dialog
+            [(visible)]="showImagePreview"
+            [modal]="true"
+            [draggable]="false"
+            [resizable]="false"
+            [showHeader]="false"
+            styleClass="image-preview-dialog">
+
+        @if (model?.picture) {
+            <img
+                    [src]="model.picture?.absolutePath"
+                    [alt]="model.name"
+                    class="preview-image">
+        }
+    </p-dialog>
+}

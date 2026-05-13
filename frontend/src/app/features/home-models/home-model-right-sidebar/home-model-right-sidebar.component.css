@@ -1,0 +1,108 @@
+.sidebar-right {
+    width: 380px;
+    flex-shrink: 0;
+    background-color: transparent;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.sidebar-right-section {
+    flex-shrink: 0;
+}
+
+.sidebar-right-action {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.config-card .p-card-body,
+.price-card .p-card-body {
+    padding: 20px !important;
+}
+
+.config-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.config-dropdown {
+    width: 100%;
+}
+
+.config-note {
+    margin-top: 4px;
+    line-height: 1.3;
+}
+
+.price-header {
+    margin-bottom: 16px;
+}
+
+.action-button.p-button {
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 24px !important;
+    font-size: 14px !important;
+}
+
+.action-button.p-button .p-button-icon {
+    margin-right: 8px;
+}
+
+.config-card:hover,
+.price-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1200px) {
+    .sidebar-right {
+        width: 320px;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .config-card .p-card-body,
+    .price-card .p-card-body {
+        padding: 16px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-right {
+        width: 100%;
+        height: auto;
+        flex-shrink: 1;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .sidebar-right-action {
+        margin-top: 16px;
+    }
+
+    .action-button.p-button {
+        padding: 14px 20px !important;
+        font-size: 13px !important;
+    }
+}
+
+.model-image-container {
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.model-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

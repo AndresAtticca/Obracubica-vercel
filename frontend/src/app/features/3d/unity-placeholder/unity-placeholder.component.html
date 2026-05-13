@@ -1,0 +1,28 @@
+<div #unityContainer id="unity-container" class="unity-desktop">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+    @if (isLoading) {
+        <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+            <div id="unity-progress-bar-empty">
+                <div id="unity-progress-bar-full"></div>
+            </div>
+        </div>
+    }
+
+    <div id="unity-warning">
+        @for (warning of warningMessages; track $index) {
+            <div [ngStyle]="warning.style">
+                {{ warning.message }}
+            </div>
+        }
+    </div>
+
+    @if (!isLoading && unityInstance) {
+        <div id="unity-footer">
+            <div id="unity-logo-title-footer"></div>
+            <div id="unity-fullscreen-button" (click)="setUnityFullscreen()"></div>
+            <div id="unity-build-title">{{ productName }}</div>
+        </div>
+    }
+</div>

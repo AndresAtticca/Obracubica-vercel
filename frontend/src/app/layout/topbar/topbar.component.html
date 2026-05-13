@@ -1,0 +1,38 @@
+<div class="topbar">
+    <div class="topbar-left">
+        <p>Obra Cúbica</p>
+    </div>
+    <div class="topbar-right">
+        <div class="user-menu">
+            <div class="user-info" (click)="toggleMenu($event)">
+                <div class="user-avatar">
+                    <span>{{ getUserInitials() }}</span>
+                </div>
+                <span class="user-name">{{ getUserDisplayName() }}</span>
+                <i class="pi pi-angle-down"></i>
+            </div>
+            @if (showMenu) {
+                <div class="custom-menu">
+                    @if (hasAdminAccess) {
+                        @if(section == 'home'){
+                        <div class="custom-menu-item" (click)="navigateToBackOffice()">
+                            <i class="pi pi-wrench"></i>
+                            <span>BackOffice</span>
+                        </div>
+                        }
+                        @else if(section == 'backoffice'){
+                            <div class="custom-menu-item" (click)="navigateToHome()">
+                                <i class="pi pi-home"></i>
+                                <span>Home</span>
+                            </div>
+                        }
+                    }
+                    <div class="custom-menu-item" (click)="logout()">
+                        <i class="pi pi-sign-out"></i>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div> 

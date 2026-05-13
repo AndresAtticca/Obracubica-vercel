@@ -1,0 +1,75 @@
+<div class="sidebar-right-section">
+    <p-card styleClass="card-custom price-card">
+        <div class="price-header">
+            <h3 class="text-subtitle">Precio Detallado</h3>
+        </div>
+
+        <div class="price-tree">
+            <div class="price-zone">
+                <div class="price-zone-header">
+                    <div class="zone-info">
+                        <i class="pi pi-chevron-right"></i>
+                        <span class="zone-name">Precio Base</span>
+                    </div>
+                    <span class="zone-price">{{ formatPrice(model?.price ?? 0) }}</span>
+                </div>
+            </div>
+            @for (zoneDetail of zonePriceDetails; track zoneDetail.zone.id) {
+                <div class="price-zone">
+                    <div
+                            class="price-zone-header"
+                            (click)="toggleZoneExpansion(zoneDetail)"
+                            [class.expanded]="isZoneExpanded(zoneDetail.zone.id)">
+                        <div class="zone-info">
+                            <i class="pi"
+                               [class.pi-chevron-right]="!isZoneExpanded(zoneDetail.zone.id)"
+                               [class.pi-chevron-down]="isZoneExpanded(zoneDetail.zone.id)"></i>
+                            <span class="zone-name">{{ zoneDetail.zone.name }}</span>
+                        </div>
+                        <span class="zone-price">{{ formatPrice(zoneDetail.totalPrice) }}</span>
+                    </div>
+
+                    @if (isZoneExpanded(zoneDetail.zone.id) && zoneDetail.variables.length > 0) {
+                        <div class="price-zone-content">
+                            @for (varDetail of zoneDetail.variables; track varDetail.variable.id) {
+                                <div class="price-variable">
+                                    <div class="variable-info">
+                                        <i class="pi pi-minus variable-bullet"></i>
+                                        <div class="variable-details">
+                                            <span class="variable-name">{{ varDetail.variable.name }}</span>
+                                            <small class="variable-option">{{ varDetail.selectedOptionName }}</small>
+                                        </div>
+                                    </div>
+                                    <span class="variable-price">{{ formatPrice(varDetail.price) }}</span>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    @if (isZoneExpanded(zoneDetail.zone.id) && zoneDetail.variables.length === 0) {
+                        <div class="price-zone-content">
+                            <div class="price-variable no-selections">
+                                <span class="text-muted">Sin opciones seleccionadas</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (zonePriceDetails.length === 0) {
+                <div class="no-model">
+                    <span class="text-muted">Cargando precios...</span>
+                </div>
+            }
+
+            <p-divider></p-divider>
+
+            <div class="price-total">
+                <div class="total-line">
+                    <span class="text-subtitle total-label">TOTAL:</span>
+                    <span class="text-subtitle total-price">{{ formatPrice(totalPrice) }}</span>
+                </div>
+            </div>
+        </div>
+    </p-card>
+</div>

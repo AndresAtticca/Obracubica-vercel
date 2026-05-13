@@ -1,0 +1,225 @@
+.zones-section {
+    background: white;
+    padding: 2rem;
+}
+
+.zones-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid #e2e8f0;
+}
+
+.zones-section .section-header h3 {
+    margin: 0;
+    color: #1a202c;
+    font-weight: 800;
+    font-size: 1.8rem;
+    position: relative;
+}
+
+.zones-section .section-header h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(180deg, rgb(67, 61, 47) 0%, rgb(242, 224, 195) 100%) !important;
+    border-radius: 2px;
+}
+
+.zones-section .p-accordion .p-accordion-panel {
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.zones-section .p-accordion .p-accordion-panel .p-accordion-header {
+    background: linear-gradient(180deg, rgb(67, 61, 47) 0%, rgb(242, 224, 195) 100%) !important;
+    border: none;
+}
+
+.zones-section .p-accordion .p-accordion-panel .p-accordion-header .p-accordion-header-link {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 1.5rem 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.zones-section .p-accordion .p-accordion-panel .p-accordion-header .p-accordion-header-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.zones-section .p-accordion .p-accordion-panel .p-accordion-content {
+    border: none;
+    background: #fafbfc;
+}
+
+.zones-section .zone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.zones-section .zone-header .zone-name {
+    font-weight: 700;
+    cursor: pointer;
+    flex: 1;
+    font-size: 1.1rem;
+}
+
+.zone-content {
+    padding: 2rem;
+}
+
+.zone-content h4 {
+    color: #2d3748;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.zone-content h4::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(180deg, rgb(67, 61, 47) 0%, rgb(242, 224, 195) 100%) !important;
+    border-radius: 2px;
+}
+
+.zone-content .variable-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.zone-content .variable-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.zone-content .variable-card .variable-header {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.zone-content .variable-card .variable-header .variable-name {
+    font-weight: 700;
+    color: #2d3748;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.zone-content .variable-card .variable-header .variable-name:hover {
+    color: #4299e1;
+}
+
+.zone-content .variable-card .options-table .p-datatable {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: none;
+    border: 1px solid #e2e8f0;
+}
+
+.zone-content .variable-card .options-table .p-datatable .p-datatable-header {
+    background: linear-gradient(135deg, #f7fafc, #edf2f7);
+}
+
+.zone-content .variable-card .options-table .p-datatable .p-datatable-thead > tr > th {
+    background: linear-gradient(180deg, rgb(67, 61, 47) 0%, rgb(242, 224, 195) 100%) !important;
+    color: white;
+    font-weight: 600;
+    padding: 1rem;
+    border: none;
+}
+
+.zone-content .variable-card .options-table .p-datatable .p-datatable-tbody > tr {
+    transition: all 0.3s ease;
+}
+
+.zone-content .variable-card .options-table .p-datatable .p-datatable-tbody > tr:hover {
+    background: rgba(66, 153, 225, 0.05);
+}
+
+.zone-content .variable-card .options-table .p-datatable .p-datatable-tbody > tr > td {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.zone-content .variable-card .options-table .p-datatable .p-datatable-tbody > tr > td span {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+}
+
+.zone-content .variable-card .options-table .p-datatable .p-datatable-tbody > tr > td span:hover {
+    background: rgba(66, 153, 225, 0.1);
+}
+
+
+.zone-name-edit {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.zone-name-display {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.zone-label {
+    font-weight: 600;
+    color: #374151;
+}
+
+.zone-name-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.edit-zone-name label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.edit-zone-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.zone-name-input {
+    flex: 1;
+    max-width: 300px;
+}
+
+
+.accordion-header{
+    background: rgb(242, 224, 195);
+    margin-top: 5px;
+    color: #222;
+}

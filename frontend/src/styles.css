@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer tailwind-utilities {
+  @tailwind utilities;
+}
+
+/* =================================
+   VARIABLES GLOBALES DEL TEMA
+   ================================= */
+:root {
+  --primary-color: rgb(67, 61, 47);
+  --primary-light: #A68B6B;
+  --primary-dark: #6B5A42;
+  --background-light: rgb(210, 204, 192);
+  --background-white: #FFFFFF;
+  --background-dark: #2C2C2C;
+  --text-dark: #2C2C2C;
+  --text-medium: #666666;
+  --text-light: #999999;
+  --border-light: #E8E4DC;
+  --border-medium: #D4CFC4;
+  --shadow-soft: 0 2px 8px rgba(139, 115, 85, 0.1);
+  --shadow-medium: 0 4px 12px rgba(139, 115, 85, 0.2);
+  --radius-small: 6px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* =================================
+   ESTRUCTURA BASE DE LA APP
+   ================================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Manrope', sans-serif;
+  background: linear-gradient(180deg, rgb(67, 61, 47) 0%, rgb(242, 224, 195) 100%) !important;
+}
+
+app-root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =================================
+   SISTEMA DE BOTONES GLOBALES
+   ================================= */
+.btn-primary.p-button {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: white !important;
+  font-weight: 600;
+  border-radius: var(--radius-medium) !important;
+  transition: var(--transition-normal);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary.p-button:hover {
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-light) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-medium);
+}
+
+.btn-primary.p-button:active {
+  transform: translateY(0);
+}
+
+.btn-secondary.p-button {
+  background-color: var(--background-white) !important;
+  border: 1px solid var(--border-light) !important;
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  border-radius: var(--radius-medium) !important;
+  transition: var(--transition-normal);
+}
+
+.btn-secondary.p-button:hover {
+  background-color: var(--background-light) !important;
+  border-color: var(--primary-color) !important;
+  transform: translateX(2px);
+}
+
+.btn-secondary.p-button.active {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: white !important;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Tamaños de botones */
+.btn-large.p-button {
+  padding: 14px 24px !important;
+  font-size: 15px;
+}
+
+.btn-medium.p-button {
+  padding: 12px 20px !important;
+  font-size: 14px;
+}
+
+.btn-small.p-button {
+  padding: 10px 16px !important;
+  font-size: 13px;
+}
+
+/* Modificadores de botones */
+.btn-full-width.p-button {
+  width: 100% !important;
+  justify-content: center !important;
+}
+
+.btn-text-left.p-button {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+/* =================================
+   SISTEMA DE CARDS GLOBALES
+   ================================= */
+.card-custom.p-card {
+  background-color: var(--background-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-normal);
+}
+
+.card-custom.p-card:hover {
+  box-shadow: var(--shadow-medium);
+}
+
+/* =================================
+   SISTEMA DE INPUTS GLOBALES
+   ================================= */
+.input-custom.p-inputtext,
+.select-custom.p-dropdown {
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-medium) !important;
+  transition: var(--transition-fast);
+}
+
+.input-custom.p-inputtext:focus,
+.select-custom.p-dropdown:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(139, 115, 85, 0.2) !important;
+}
+
+/* =================================
+   SISTEMA DE TIPOGRAFÍA GLOBAL
+   ================================= */
+.text-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.text-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.text-body {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-dark);
+}
+
+.text-small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-medium);
+}
+
+.text-muted {
+  color: var(--text-light);
+}
+
+/* =================================
+   UTILIDADES GLOBALES
+   ================================= */
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+.bg-light {
+  background-color: var(--background-light);
+}
+
+.bg-white {
+  background-color: var(--background-white);
+}
+
+.border-light {
+  border: 1px solid var(--border-light);
+}
+
+.rounded-medium {
+  border-radius: var(--radius-medium);
+}
+
+/* =================================
+   PERSONALIZACIONES DE PRIMENG
+   ================================= */
+
+/* Toasts */
+.p-toast .p-toast-message {
+  margin: 0 0 1rem 0 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-success {
+  background-color: #f0fdf4 !important;
+  border-left: 6px solid #22c55e !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-info {
+  background-color: #f0f9ff !important;
+  border-left: 6px solid #0ea5e9 !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-warn {
+  background-color: #fffbeb !important;
+  border-left: 6px solid #f59e0b !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-error {
+  background-color: #fef2f2 !important;
+  border-left: 6px solid #ef4444 !important;
+}
+
+.p-toast .p-toast-message .p-toast-message-content {
+  padding: 1.25rem 1.5rem !important;
+  display: flex !important;
+  align-items: flex-start !important;
+}
+
+.p-toast .p-toast-message-success .p-toast-message-icon,
+.p-toast .p-toast-message-success .p-toast-summary {
+  color: #16a34a !important;
+}
+
+.p-toast .p-toast-message-info .p-toast-message-icon,
+.p-toast .p-toast-message-info .p-toast-summary {
+  color: #0284c7 !important;
+}
+
+.p-toast .p-toast-message-warn .p-toast-message-icon,
+.p-toast .p-toast-message-warn .p-toast-summary {
+  color: #d97706 !important;
+}
+
+.p-toast .p-toast-message-error .p-toast-message-icon,
+.p-toast .p-toast-message-error .p-toast-summary {
+  color: #dc2626 !important;
+}
+
+.p-toast .p-toast-message-icon {
+  font-size: 1.5rem !important;
+  margin-right: 0.75rem !important;
+}
+
+.p-toast .p-toast-summary {
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.p-toast .p-toast-detail {
+  font-size: 0.875rem !important;
+  color: #4b5563 !important;
+  line-height: 1.5 !important;
+}
+
+.p-toast .p-toast-icon-close {
+  width: 2rem !important;
+  height: 2rem !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #6b7280 !important;
+  transition: background-color 0.2s, color 0.2s !important;
+}
+
+.p-toast .p-toast-icon-close:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #374151 !important;
+}
+
+.p-toast-top-right {
+  top: 1.5rem !important;
+  right: 1.5rem !important;
+}
+
+/* Diálogos */
+.p-dialog {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.p-dialog .p-dialog-header {
+  padding: 1.25rem 1.5rem !important;
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #e9ecef !important;
+}
+
+.p-dialog .p-dialog-title {
+  font-weight: 600 !important;
+  font-size: 1.25rem !important;
+  color: #212529 !important;
+}
+
+.p-dialog .p-dialog-header-icons {
+  padding: 0.5rem !important;
+}
+
+.p-dialog .p-dialog-header-icon {
+  width: 2rem !important;
+  height: 2rem !important;
+  color: #6c757d !important;
+  border-radius: 50% !important;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s !important;
+}
+
+.p-dialog .p-dialog-header-icon:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #495057 !important;
+}
+
+.p-dialog .p-dialog-header-icon:focus {
+  box-shadow: 0 0 0 2px #e9ecef !important;
+  outline: none !important;
+}
+
+.p-dialog .p-dialog-content {
+  padding: 1.5rem !important;
+  background-color: #ffffff !important;
+}
+
+.p-dialog .p-dialog-footer {
+  padding: 1.25rem 1.5rem !important;
+  background-color: #f8f9fa !important;
+  border-top: 1px solid #e9ecef !important;
+}
+
+
+
+.configurations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+.configurations-th, .configurations-td {
+  padding: 1rem 0.75rem;
+  vertical-align: middle;
+  border: none;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+.configurations-th {
+  background: var(--primary-light);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1rem 0.75rem;
+  border: none;
+}
+
+.configurations-tr:hover {
+  background-color: rgb(242, 224, 195);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}

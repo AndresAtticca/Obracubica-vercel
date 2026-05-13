@@ -1,0 +1,29 @@
+<aside class="sidebar-left">
+    <p-button
+            (click)="navigateToModels()"
+            [label]="'Volver'"
+            styleClass="btn-primary btn-small action-button models-button"
+            [icon]="'pi pi-arrow-left'"
+            [text]="false"
+            [rounded]="false">
+    </p-button>
+    <div class="sidebar-left-header">
+        <div class="model-name">
+            <h2 class="text-title">{{ modelName }}</h2>
+        </div>
+    </div>
+    <div class="sidebar-left-zones">
+        <h3 class="text-subtitle">Seleccionar Zona</h3>
+        <div class="zone-buttons-container">
+            @for (zone of zones; track zone.id) {
+                <p-button
+                        [label]="zone.name"
+                        [styleClass]="'btn-secondary btn-small btn-full-width btn-text-left' + (isZoneSelected(zone.id) ? ' active' : '')"
+                        [text]="false"
+                        [rounded]="false"
+                        (click)="selectZone(zone.id)">
+                </p-button>
+            }
+        </div>
+    </div>
+</aside>

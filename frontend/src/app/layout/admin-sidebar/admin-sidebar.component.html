@@ -1,0 +1,16 @@
+<nav class="sidebar-container">
+    <div class="sidebar-logo">
+        <a routerLink="/">OBRA CÚBICA</a>
+    </div>
+
+    <ul class="sidebar-navigation">
+        @for (item of navItems; track item.routerLink) {
+            <li>
+                <a [routerLink]="item.routerLink" routerLinkActive="active">
+                    <i [class]="'icon pi ' + item.icon"></i>
+                    <span>{{ item.name }}</span>
+                </a>
+            </li>
+        }
+    </ul>
+</nav>

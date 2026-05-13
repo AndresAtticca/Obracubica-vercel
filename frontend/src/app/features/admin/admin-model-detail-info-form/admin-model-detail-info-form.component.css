@@ -1,0 +1,175 @@
+.edit-field {
+    margin-bottom: 1.5rem;
+}
+
+.edit-field label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.edit-field input,
+.edit-field textarea {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+}
+
+.edit-field input:focus,
+.edit-field textarea:focus {
+    border-color: #3b82f6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.edit-fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 768px) {
+    .edit-fields-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+
+.image-section .image-upload-container {
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 0.5rem;
+    opacity: 1;
+}
+
+.current-image {
+    position: relative;
+    display: inline-block;
+}
+
+.current-image-preview {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.current-image:hover .image-overlay {
+    opacity: 1;
+}
+
+.no-image {
+    padding: 2rem;
+    color: #6b7280;
+}
+
+
+
+.files-section {
+    padding: 1rem 0;
+}
+
+.file-group {
+    margin-bottom: 2rem;
+}
+
+.file-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.file-group-header h4 {
+    margin: 0;
+    color: #374151;
+}
+
+.files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.file-icon {
+    font-size: 1.5rem;
+    color: #6b7280;
+}
+
+.file-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.file-name {
+    font-weight: 600;
+    color: #374151;
+}
+
+.file-date {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.file-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.no-files {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+}
+
+:host ::ng-deep .upload-button{
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+

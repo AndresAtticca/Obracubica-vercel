@@ -1,0 +1,46 @@
+
+<form [formGroup]="optionForm" (ngSubmit)="saveOption()">
+    <div class="form-field">
+        <label for="optionName">Nombre de la Opción</label>
+        <input
+                id="optionName"
+                type="text"
+                pInputText
+                formControlName="name"
+                class="w-full"
+                placeholder="Introduce el nombre de la opción">
+    </div>
+
+    <div class="form-field">
+        <label for="optionPrice">Precio</label>
+        <p-inputNumber
+                id="optionPrice"
+                formControlName="price"
+                [showButtons]="false"
+                [step]="0.01"
+                [min]="0"
+                currency="EUR"
+                mode="currency"
+                locale="es-ES"
+                class="w-full">
+        </p-inputNumber>
+    </div>
+
+    <div class="form-actions">
+        <p-button
+                type="button"
+                icon="pi pi-times"
+                label="Cancelar"
+                styleClass="p-button-text p-button-sm"
+                (click)="cancelForm()">
+        </p-button>
+
+        <p-button
+                type="submit"
+                icon="pi pi-check"
+                label="Guardar"
+                styleClass="p-button-success p-button-sm"
+                [disabled]="!optionForm.valid">
+        </p-button>
+    </div>
+</form>

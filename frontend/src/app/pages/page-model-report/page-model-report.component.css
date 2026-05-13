@@ -1,0 +1,205 @@
+
+
+.save-config-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+
+.card {
+    background-color: #ffffff;
+    padding: 2.5rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
+    width: 100%;
+    animation: fadeIn 0.5s ease-out;
+}
+
+
+.save-config-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /
+}
+
+
+.header-section {
+    text-align: center;
+}
+
+.header-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color, #4f46e5);
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.description {
+    margin-top: 0.5rem;
+    color: #6B7280;
+    margin-bottom: 30px;
+}
+
+.actions-group {
+    margin-top: 1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.model-image-container {
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.model-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.report-meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #6B7280;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #222;
+}
+
+
+.title-container {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 0.75rem;
+}
+
+
+.title-icon {
+    font-size: 1.5rem;
+}
+
+
+.save-form-header {
+    text-align: left;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+
+.model-image {
+    width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #f0f0f0;
+}
+.model-image-placeholder {
+    width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    border: 2px dashed #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+
+@media print {
+    @page {
+        size: A4;
+        margin: 2cm;
+    }
+
+    body,
+    .save-config-page-container {
+        background-color: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .save-config-content {
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    .no-print,
+    .actions-group,
+    p-toast,
+    p-divider {
+        display: none !important;
+    }
+
+    .report-content,
+    .report-content * {
+        color: black !important;
+    }
+
+    .model-image {
+        max-width: 100%;
+        height: auto;
+        max-height: 16cm;
+        page-break-inside: avoid;
+    }
+
+    app-model-price-summary {
+        page-break-inside: avoid;
+    }
+}
+
+
+.page-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}

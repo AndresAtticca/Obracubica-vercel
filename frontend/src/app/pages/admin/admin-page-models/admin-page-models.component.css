@@ -1,0 +1,238 @@
+:host ::ng-deep .p-datatable-table-container{
+    overflow: hidden !important;
+}
+
+/* Estilos generales de la tabla */
+:host ::ng-deep .home-model-table-container .p-datatable {
+    border-radius: 8px;
+    overflow: hidden;
+    border: none;
+}
+
+:host ::ng-deep .home-model-table-container .p-datatable .p-datatable-thead > tr > th {
+    /* Usamos el fondo sólido consistente con los otros componentes */
+    background: var(--primary-light, #667eea); /* He dejado #667eea como color de respaldo */
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem 0.75rem;
+    border: none; /* Eliminamos cualquier borde para un look limpio */
+    text-align: left;
+}
+
+/* Redondeamos las esquinas de la cabecera para que coincida con el contenedor */
+:host ::ng-deep .home-model-table-container .p-datatable .p-datatable-thead > tr > th:first-child {
+    border-top-left-radius: 8px; /* El radio del .p-datatable es 8px */
+}
+
+:host ::ng-deep .home-model-table-container .p-datatable .p-datatable-thead > tr > th:last-child {
+    border-top-right-radius: 8px; /* El radio del .p-datatable es 8px */
+}
+
+/* Mantenemos la alineación centrada donde la tenías definida */
+:host ::ng-deep .home-model-table-container .p-datatable .p-datatable-thead > tr > th.text-center {
+    text-align: center;
+}
+
+/* Estilos para la imagen de la tabla */
+:host ::ng-deep .table-image {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+    object-fit: cover;
+    min-width: 150px;
+    min-height: 150px;
+}
+
+:host ::ng-deep .table-image:hover {
+    transform: scale(1.05);
+}
+
+/* Nombre del modelo en negrita */
+.font-bold {
+    font-weight: 700;
+    color: #2d3748;
+    font-size: 1rem;
+}
+
+/* Botones de la tabla */
+.home-model-table-container .p-button-rounded {
+    width: 2.5rem;
+    height: 2.5rem;
+    transition: all 0.3s ease;
+    margin: 0 0.25rem;
+}
+
+.home-model-table-container .p-button-rounded:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Botón de archivos 3D */
+.home-model-table-container .p-button-text .pi-file-edit {
+    color: #4299e1;
+    font-size: 1.1rem;
+}
+
+.home-model-table-container .p-button-text:hover .pi-file-edit {
+    color: #2b6cb0;
+}
+
+/* Botón de archivos VR */
+.home-model-table-container .p-button-secondary .pi-vr-glasses {
+    color: #9f7aea;
+    font-size: 1.1rem;
+}
+
+.home-model-table-container .p-button-secondary:hover .pi-vr-glasses {
+    color: #805ad5;
+}
+
+/* Toggle button para activo/inactivo */
+.home-model-table-container .p-togglebutton {
+    border-radius: 20px;
+}
+
+.home-model-table-container .p-togglebutton .p-button {
+    min-width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.home-model-table-container .p-togglebutton .p-button .pi-check {
+    color: #48bb78;
+}
+
+.home-model-table-container .p-togglebutton .p-button .pi-times {
+    color: #f56565;
+}
+
+/* Mensaje vacío */
+.home-model-table-container .p-datatable .p-datatable-tbody .text-center {
+    font-style: italic;
+    color: #a0aec0;
+    padding: 3rem 1rem;
+    font-size: 1.1rem;
+}
+
+/* Precio con estilo especial */
+.home-model-table-container td:nth-child(5) {
+    font-weight: 600;
+    color: #38a169;
+    font-size: 1rem;
+}
+
+/* Tamaño con estilo */
+.home-model-table-container td:nth-child(4) {
+    font-weight: 500;
+    color: #4a5568;
+}
+
+/* Descripción con altura limitada */
+.home-model-table-container td:nth-child(3) {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Responsividad básica */
+@media (max-width: 768px) {
+    .home-model-table-container {
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+
+    .home-model-table-container .p-datatable .p-datatable-thead > tr > th,
+    .home-model-table-container .p-datatable .p-datatable-tbody > tr > td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .table-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .home-model-table-container .p-button-rounded {
+        width: 2rem;
+        height: 2rem;
+    }
+}
+
+/* Animación sutil al cargar */
+.home-model-table-container {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Botón de detalle */
+.home-model-table-container .p-button-info .pi-eye {
+    color: #3182ce;
+    font-size: 1.1rem;
+}
+
+.home-model-table-container .p-button-info:hover .pi-eye {
+    color: #2c5282;
+}
+
+
+.home-models-page-container {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.page-header h2 {
+    margin: 0;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.8rem;
+}
+
+
+.status-icon {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.status-check {
+    color: #48bb78;
+}
+
+.status-times {
+    color: #f56565;
+}
+
+.body-row{
+    cursor: pointer;
+}
+
+.body-row:hover{
+    background: rgb(242, 224, 195);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}

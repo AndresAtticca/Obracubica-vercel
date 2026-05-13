@@ -1,0 +1,78 @@
+<div class="save-config-page-container">
+    <div class="card">
+        <div class="save-config-content">
+
+            <div class="page-actions no-print">
+                <p-button
+                        [label]="'Volver al configurador'"
+                        styleClass="p-button-secondary"
+                        [icon]="'pi pi-arrow-left'"
+                        (click)="navigateToDetail()">
+                </p-button>
+                <p-button
+                        [label]="'Imprimir Informe'"
+                        styleClass="p-button-outlined"
+                        [icon]="'pi pi-print'"
+                        (click)="printReport()">
+                </p-button>
+            </div>
+
+            <div class="save-form-section no-print">
+                <div class="save-form-header">
+                    <div class="title-container">
+                        <i class="pi pi-save title-icon"></i>
+                        @if (model?.configId) {
+                            <h2 class="title">Configuración: {{ configName }}</h2>
+                        } @else {
+                            <h2 class="title">Guardar Configuración</h2>
+                        }
+                    </div>
+                    <p class="description">
+                        Dale un nombre a tu configuración para acceder a ella más tarde.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <p-floatlabel>
+                        <input type="text"
+                               pInputText
+                               id="configName"
+                               [(ngModel)]="configName"
+                               class="w-full"
+                        />
+                        <label for="configName">Nombre de la configuración</label>
+                    </p-floatlabel>
+                </div>
+
+            </div>
+
+
+                <div class="report-content">
+                    <div id="printable-report">
+                    <div class="report-meta-info">
+                        <span class="user-name">{{ userName }}</span>
+                        <span class="report-date">{{ currentDate | date:'dd/MM/yyyy' }}</span>
+                    </div>
+
+                    @if (model?.picture?.absolutePath) {
+                        <img [src]="model?.picture?.absolutePath" alt="Imagen del modelo" class="model-image">
+                    } @else {
+                        <div class="model-image-placeholder">IMAGEN</div>
+                    }
+
+                    <app-model-price-summary #priceSummary [model]="model"></app-model-price-summary>
+                </div>
+                    <div class="actions-group">
+                        <p-button
+                                [label]="'Confirmar y Guardar'"
+                                styleClass="btn-primary btn-medium btn-full-width action-button"
+                                [icon]="'pi pi-check'"
+                                (click)="saveOrGenerateReport()"
+                                [disabled]="!configName || configName.trim() === ''">
+                        </p-button>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+<p-toast></p-toast>

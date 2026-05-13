@@ -1,0 +1,43 @@
+
+<form [formGroup]="variableForm" (ngSubmit)="saveVariable()">
+    <div class="form-field">
+        <label for="variableName">Nombre de la Variable</label>
+        <input
+                id="variableName"
+                type="text"
+                pInputText
+                formControlName="name"
+                class="w-full"
+                placeholder="Introduce el nombre de la variable"
+                [class.ng-invalid]="variableForm.get('name')?.invalid && variableForm.get('name')?.touched">
+
+        @if (variableForm.get('name')?.invalid && variableForm.get('name')?.touched) {
+            <small class="error-message">
+                @if (variableForm.get('name')?.errors?.['required']) {
+                    El nombre de la variable es obligatorio
+                }
+                @if (variableForm.get('name')?.errors?.['minlength']) {
+                    El nombre debe tener al menos 2 caracteres
+                }
+            </small>
+        }
+    </div>
+
+    <div class="form-actions">
+        <p-button
+                type="button"
+                icon="pi pi-times"
+                label="Cancelar"
+                styleClass="p-button-text"
+                (click)="cancelForm()">
+        </p-button>
+
+        <p-button
+                type="submit"
+                icon="pi pi-check"
+                label="Actualizar"
+                styleClass="p-button-success"
+                [disabled]="!variableForm.valid">
+        </p-button>
+    </div>
+</form>
